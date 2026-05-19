@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entrafest — Consigue entradas para los mejores festivales y conciertos de España. Primavera Sound, Mad Cool, Sónar y mucho más.">
+  <title>Entrafest — Tu entrada al festival perfecto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0A0907;
+      --surface:   #141210;
+      --card:      #1B1815;
+      --border:    #2C2720;
+      --border-lt: #3C3730;
+      --text:      #EFE7D8;
+      --muted:     #9C9088;
+      --faint:     #5A5248;
+      --amber:     #D4A843;
+      --amber-dim: #7A612A;
+      --red:       #C84040;
+      --blue:      #4378C4;
+      --font-disp: 'Syne', sans-serif;
+      --font-body: 'Crimson Pro', Georgia, serif;
+      --r: 4px;
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+      border-bottom: 1px solid transparent;
+      transition: background var(--transition), border-color var(--transition), backdrop-filter var(--transition);
+    }
+    nav.scrolled {
+      background: rgba(10, 9, 7, 0.88);
+      backdrop-filter: blur(16px);
+      border-color: var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nav-logo span { color: var(--amber); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-disp);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--amber);
+      color: #0A0907;
+      font-family: var(--font-disp);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      border: none;
+      border-radius: var(--r);
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: #e8b94e; transform: translateY(-1px); }
+    .nav-mobile-toggle { display: none; }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 64px;
+    }
+
+    .hero-left {
+      padding: 5rem 2.5rem 5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-disp);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--amber);
+    }
+
+    .hero-headline {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: clamp(3.2rem, 6vw, 5.4rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+    .hero-headline em {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.08em;
+      color: var(--amber);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 440px;
+      line-height: 1.7;
+    }
+
+    .hero-search {
+      display: flex;
+      gap: 0;
+      max-width: 480px;
+      border: 1.5px solid var(--border-lt);
+      border-radius: var(--r);
+      overflow: hidden;
+      background: var(--surface);
+      transition: border-color var(--transition);
+    }
+    .hero-search:focus-within { border-color: var(--amber-dim); }
+    .hero-search input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 0.9rem 1.2rem;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+    .hero-search input::placeholder { color: var(--faint); }
+    .hero-search button {
+      background: var(--amber);
+      border: none;
+      padding: 0.9rem 1.4rem;
+      color: #0A0907;
+      font-family: var(--font-disp);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .hero-search button:hover { background: #e8b94e; }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+    }
+    .hero-stat-val {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1;
+    }
+    .hero-stat-val sup {
+      font-size: 0.65em;
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .hero-stat-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      margin-top: 0.25rem;
+    }
+
+    /* Hero right — pure CSS stage lights */
+    .hero-right {
+      position: relative;
+      height: 100%;
+      min-height: 520px;
+      overflow: hidden;
+      animation: fadeIn 1.2s 0.3s both;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--bg) 0%, transparent 35%);
+      z-index: 2;
+    }
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.4;
+    }
+    .light-beam {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      mix-blend-mode: screen;
+    }
+    .light-beam:nth-child(1) {
+      width: 380px; height: 380px;
+      top: 10%; left: 20%;
+      background: radial-gradient(circle, rgba(212, 168, 67, 0.35) 0%, transparent 70%);
+      animation: pulse1 5s ease-in-out infinite;
+    }
+    .light-beam:nth-child(2) {
+      width: 260px; height: 260px;
+      top: 40%; left: 55%;
+      background: radial-gradient(circle, rgba(67, 120, 196, 0.25) 0%, transparent 70%);
+      animation: pulse2 7s ease-in-out 1s infinite;
+    }
+    .light-beam:nth-child(3) {
+      width: 200px; height: 200px;
+      bottom: 15%; left: 30%;
+      background: radial-gradient(circle, rgba(200, 64, 64, 0.2) 0%, transparent 70%);
+      animation: pulse1 6s ease-in-out 2s infinite;
+    }
+    .light-beam:nth-child(4) {
+      width: 300px; height: 300px;
+      top: 5%; right: 5%;
+      background: radial-gradient(circle, rgba(212, 168, 67, 0.15) 0%, transparent 70%);
+      animation: pulse2 8s ease-in-out 0.5s infinite;
+    }
+
+    .hero-ticket {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: 50%;
+      transform: translate(-42%, -50%) rotate(-4deg);
+      background: var(--card);
+      border: 1.5px solid var(--border-lt);
+      border-radius: 8px;
+      width: 240px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+      animation: floatTicket 4s ease-in-out infinite;
+    }
+    .hero-ticket-top {
+      background: var(--amber);
+      padding: 1rem 1.2rem 0.8rem;
+    }
+    .hero-ticket-event {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: #0A0907;
+      line-height: 1.1;
+    }
+    .hero-ticket-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(10,9,7,0.65);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+    .hero-ticket-body {
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .hero-ticket-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .hero-ticket-row strong {
+      font-family: var(--font-disp);
+      font-size: 0.85rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .hero-ticket-divider {
+      border: none;
+      border-top: 1.5px dashed var(--border-lt);
+      margin: 0.2rem 0;
+    }
+    .hero-ticket-price {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: 1.6rem;
+      letter-spacing: -0.03em;
+      color: var(--amber);
+    }
+    .hero-ticket-price span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+      font-family: var(--font-body);
+    }
+    .hero-ticket-barcode {
+      height: 28px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--muted) 0px, var(--muted) 2px,
+        transparent 2px, transparent 5px,
+        var(--faint) 5px, var(--faint) 6px,
+        transparent 6px, transparent 9px
+      );
+      margin: 0.5rem 0 0;
+      opacity: 0.5;
+    }
+
+    /* ── TICKER ─────────────────────────────────────── */
+    .ticker-wrap {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--surface);
+      padding: 0.9rem 0;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: ticker 32s linear infinite;
+    }
+    .ticker-item {
+      font-family: var(--font-disp);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      padding: 0 2.5rem;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .ticker-item::after {
+      content: '◆';
+      color: var(--amber);
+      font-size: 0.5rem;
+    }
+
+    /* ── SECTION COMMON ─────────────────────────────── */
+    section { padding: 6rem 2.5rem; }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      gap: 1.5rem;
+    }
+    .section-label {
+      font-family: var(--font-disp);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text);
+    }
+    .section-title em {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--amber);
+    }
+    .see-all {
+      font-family: var(--font-disp);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color var(--transition), gap var(--transition);
+    }
+    .see-all:hover { color: var(--text); gap: 0.7rem; }
+    .see-all::after { content: '→'; }
+
+    /* ── FEATURED EVENTS ───────────────────────────── */
+    .events-bg { background: var(--surface); }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.5px;
+      background: var(--border);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .event-card {
+      background: var(--card);
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      cursor: pointer;
+      transition: background var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .event-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(212,168,67,0.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .event-card:hover { background: #222019; }
+    .event-card:hover::before { opacity: 1; }
+
+    .event-card.featured {
+      grid-row: span 2;
+      padding: 2.4rem;
+      gap: 1.4rem;
+    }
+
+    .event-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-family: var(--font-disp);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+    }
+    .tag-genre { background: rgba(67,120,196,0.15); color: #7aA4E0; }
+    .tag-date  { background: rgba(212,168,67,0.15);  color: var(--amber); }
+    .tag-hot   { background: rgba(200,64,64,0.15);   color: #E07A7A; }
+    .tag-sold  { background: rgba(90,82,72,0.3);     color: var(--faint); text-decoration: line-through; }
+
+    .event-name {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text);
+    }
+    .event-card.featured .event-name { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+    .event-card:not(.featured) .event-name { font-size: 1.25rem; }
+
+    .event-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .event-location {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .event-date {
+      font-family: var(--font-disp);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--faint);
+      text-transform: uppercase;
+    }
+
+    .event-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .event-price {
+      display: flex;
+      flex-direction: column;
+    }
+    .event-price-from {
+      font-size: 0.72rem;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-family: var(--font-disp);
+      font-weight: 700;
+    }
+    .event-price-val {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .event-card.featured .event-price-val { font-size: 2rem; }
+
+    .btn-ticket {
+      background: transparent;
+      border: 1.5px solid var(--border-lt);
+      color: var(--text);
+      font-family: var(--font-disp);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--r);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+    .btn-ticket:hover {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0A0907;
+    }
+    .btn-ticket.primary {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0A0907;
+      padding: 0.75rem 1.5rem;
+    }
+    .btn-ticket.primary:hover { background: #e8b94e; }
+    .btn-ticket.sold {
+      opacity: 0.3;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .event-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .event-lineup {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .event-lineup-label {
+      font-family: var(--font-disp);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 0.1rem;
+    }
+    .event-lineup-artists {
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ── CATEGORY FILTER ────────────────────────────── */
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      font-family: var(--font-disp);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.1rem;
+      border: 1.5px solid var(--border-lt);
+      border-radius: 2rem;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0A0907;
+    }
+
+    .concerts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .concert-card {
+      background: var(--card);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .concert-card:hover { background: #202019; }
+
+    .concert-number {
+      font-family: var(--font-disp);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--faint);
+    }
+    .concert-name {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .concert-artist {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--amber);
+    }
+    .concert-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+    .concert-venue {
+      font-size: 0.8rem;
+      color: var(--faint);
+      font-weight: 300;
+    }
+    .concert-price {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* ── HOW IT WORKS ───────────────────────────────── */
+    .howto-bg { background: var(--bg); }
+    .howto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5px 1fr 1.5px 1fr;
+      gap: 0;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .howto-divider {
+      background: var(--border);
+    }
+    .howto-step {
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      background: var(--surface);
+      position: relative;
+    }
+    .howto-num {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: 4rem;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: var(--border-lt);
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+    }
+    .howto-icon {
+      width: 48px;
+      height: 48px;
+      border: 1.5px solid var(--border-lt);
+      border-radius: var(--r);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .howto-icon svg { width: 22px; height: 22px; stroke: var(--amber); fill: none; stroke-width: 1.8; }
+    .howto-title {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .howto-desc {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── CTA BAND ───────────────────────────────────── */
+    .cta-band {
+      background: var(--amber);
+      padding: 5rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-band::before {
+      content: 'ENTRAFEST';
+      position: absolute;
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: 18vw;
+      letter-spacing: -0.04em;
+      color: rgba(10,9,7,0.06);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+    .cta-band-label {
+      font-family: var(--font-disp);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(10,9,7,0.55);
+      margin-bottom: 1rem;
+    }
+    .cta-band-title {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      letter-spacing: -0.04em;
+      color: #0A0907;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .cta-band-sub {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 1.15rem;
+      color: rgba(10,9,7,0.65);
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn-dark {
+      background: #0A0907;
+      color: var(--amber);
+      font-family: var(--font-disp);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1rem 2.4rem;
+      border: none;
+      border-radius: var(--r);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-dark:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+      padding: 4rem 2.5rem 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-brand-logo {
+      font-family: var(--font-disp);
+      font-weight: 800;
+      font-size: 1.6rem;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      margin-bottom: 0.8rem;
+    }
+    .footer-brand-logo span { color: var(--amber); }
+    .footer-brand-desc {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 0.7rem;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--border-lt);
+      border-radius: var(--r);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-family: var(--font-disp);
+      font-weight: 700;
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .social-btn:hover { border-color: var(--amber); color: var(--amber); }
+    .footer-col-title {
+      font-family: var(--font-disp);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 1.2rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--faint);
+      font-weight: 300;
+    }
+    .footer-legal {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-legal a {
+      font-size: 0.8rem;
+      color: var(--faint);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .footer-legal a:hover { color: var(--muted); }
+
+    /* ── ANIMATIONS ─────────────────────────────────── */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes pulse1 {
+      0%, 100% { transform: scale(1) translate(0, 0); opacity: 1; }
+      50%       { transform: scale(1.12) translate(4%, -3%); opacity: 0.8; }
+    }
+    @keyframes pulse2 {
+      0%, 100% { transform: scale(1) translate(0, 0); opacity: 1; }
+      50%       { transform: scale(0.9) translate(-3%, 5%); opacity: 0.7; }
+    }
+    @keyframes floatTicket {
+      0%, 100% { transform: translate(-42%, -50%) rotate(-4deg); }
+      50%       { transform: translate(-42%, -53%) rotate(-2.5deg); }
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 7rem 1.5rem 5rem; }
+      .events-grid { grid-template-columns: 1fr 1fr; }
+      .event-card.featured { grid-column: span 2; grid-row: span 1; }
+      .concerts-grid { grid-template-columns: 1fr 1fr; }
+      .howto-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .howto-divider { height: 1.5px; width: 100%; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 4rem 1.2rem; }
+      nav { padding: 0 1.2rem; }
+      .hero-left { padding: 7rem 1.2rem 4rem; }
+      .events-grid { grid-template-columns: 1fr; }
+      .event-card.featured { grid-column: span 1; }
+      .concerts-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ──────────────────────────────────────────── -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">entra<span>fest</span></a>
+    <ul class="nav-links">
+      <li><a href="#festivales">Festivales</a></li>
+      <li><a href="#conciertos">Conciertos</a></li>
+      <li><a href="#como-funciona">Cómo funciona</a></li>
+    </ul>
+    <a href="#festivales" class="nav-cta">Buscar entradas</a>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">La mejor música de España</p>
+      <h1 class="hero-headline">
+        Tu entrada<br>al mejor<br><em>festival</em>
+      </h1>
+      <p class="hero-sub">Festivales, conciertos y eventos en directo. Entradas sin colas, sin complicaciones — directo a tu bolsillo.</p>
+      <div class="hero-search">
+        <input type="text" placeholder="Busca artista, festival o ciudad…">
+        <button type="button">Buscar</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-val">847<sup>+</sup></div>
+          <div class="hero-stat-lbl">Eventos disponibles</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">62<sup>k</sup></div>
+          <div class="hero-stat-lbl">Fans satisfechos</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">14<sup>+</sup></div>
+          <div class="hero-stat-lbl">Festivales top</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-bg-grid"></div>
+      <div class="light-beam"></div>
+      <div class="light-beam"></div>
+      <div class="light-beam"></div>
+      <div class="light-beam"></div>
+      <div class="hero-ticket">
+        <div class="hero-ticket-top">
+          <div class="hero-ticket-event">Primavera Sound 2026</div>
+          <div class="hero-ticket-sub">Barcelona · 4-6 Jun</div>
+        </div>
+        <div class="hero-ticket-body">
+          <div class="hero-ticket-row">
+            <span>Zona</span>
+            <strong>General</strong>
+          </div>
+          <div class="hero-ticket-row">
+            <span>Día</span>
+            <strong>Abono 3 días</strong>
+          </div>
+          <hr class="hero-ticket-divider">
+          <div class="hero-ticket-row">
+            <span>Total</span>
+            <div class="hero-ticket-price">195€ <span>/ entrada</span></div>
+          </div>
+          <div class="hero-ticket-barcode"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TICKER ────────────────────────────────────────── -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-item">Primavera Sound</div>
+      <div class="ticker-item">Mad Cool</div>
+      <div class="ticker-item">Sónar</div>
+      <div class="ticker-item">FIB</div>
+      <div class="ticker-item">Rototom Sunsplash</div>
+      <div class="ticker-item">Arenal Sound</div>
+      <div class="ticker-item">DGTL Barcelona</div>
+      <div class="ticker-item">Bilbao BBK Live</div>
+      <div class="ticker-item">Cruïlla</div>
+      <div class="ticker-item">Tomavistas</div>
+      <!-- duplicado para bucle infinito -->
+      <div class="ticker-item">Primavera Sound</div>
+      <div class="ticker-item">Mad Cool</div>
+      <div class="ticker-item">Sónar</div>
+      <div class="ticker-item">FIB</div>
+      <div class="ticker-item">Rototom Sunsplash</div>
+      <div class="ticker-item">Arenal Sound</div>
+      <div class="ticker-item">DGTL Barcelona</div>
+      <div class="ticker-item">Bilbao BBK Live</div>
+      <div class="ticker-item">Cruïlla</div>
+      <div class="ticker-item">Tomavistas</div>
+    </div>
+  </div>
+
+  <!-- ── FESTIVALES ─────────────────────────────────────── -->
+  <section class="events-bg" id="festivales">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Festivales 2026</p>
+        <h2 class="section-title">Los <em>grandes</em> del año</h2>
+      </div>
+      <a href="#" class="see-all">Ver todos</a>
+    </div>
+
+    <div class="events-grid">
+      <!-- FEATURED -->
+      <div class="event-card featured">
+        <div class="event-tags">
+          <span class="tag tag-genre">Indie · Alternativo</span>
+          <span class="tag tag-date">4–6 Jun 2026</span>
+        </div>
+        <div class="event-name">Primavera<br>Sound</div>
+        <div class="event-meta">
+          <span class="event-location">Parc del Fòrum, Barcelona</span>
+          <span class="event-date">Jue 4 — Sáb 6 de Junio · 3 días</span>
+        </div>
+        <div class="event-lineup">
+          <div class="event-lineup-label">Artistas confirmados</div>
+          <div class="event-lineup-artists">Charli XCX, Clairo, Fontaines D.C., Caroline Polachek, Floating Points + 200 más</div>
+        </div>
+        <p class="event-desc">El festival indie de referencia en España vuelve al Parc del Fòrum con una edición que reúne lo mejor del indie global, el pop de vanguardia y la electrónica más selecta.</p>
+        <div class="event-footer">
+          <div class="event-price">
+            <span class="event-price-from">Desde</span>
+            <span class="event-price-val">195€</span>
+          </div>
+          <button class="btn-ticket primary">Comprar entradas</button>
+        </div>
+      </div>
+
+      <!-- MAD COOL -->
+      <div class="event-card">
+        <div class="event-tags">
+          <span class="tag tag-genre">Rock · Pop</span>
+          <span class="tag tag-date">9–12 Jul</span>
+        </div>
+        <div class="event-name">Mad Cool Festival</div>
+        <div class="event-meta">
+          <span class="event-location">Valdebebas, Madrid</span>
+          <span class="event-date">9–12 de Julio · 4 días</span>
+        </div>
+        <div class="event-footer">
+          <div class="event-price">
+            <span class="event-price-from">Desde</span>
+            <span class="event-price-val">175€</span>
+          </div>
+          <button class="btn-ticket">Entradas</button>
+        </div>
+      </div>
+
+      <!-- SONAR -->
+      <div class="event-card">
+        <div class="event-tags">
+          <span class="tag tag-genre">Electrónica</span>
+          <span class="tag tag-hot">Pocas entradas</span>
+        </div>
+        <div class="event-name">Sónar</div>
+        <div class="event-meta">
+          <span class="event-location">Fira de Barcelona</span>
+          <span class="event-date">11–14 de Junio · 4 días</span>
+        </div>
+        <div class="event-footer">
+          <div class="event-price">
+            <span class="event-price-from">Desde</span>
+            <span class="event-price-val">155€</span>
+          </div>
+          <button class="btn-ticket">Entradas</button>
+        </div>
+      </div>
+
+      <!-- FIB -->
+      <div class="event-card">
+        <div class="event-tags">
+          <span class="tag tag-genre">Alternativo</span>
+          <span class="tag tag-date">16–19 Jul</span>
+        </div>
+        <div class="event-name">FIB Benicàssim</div>
+        <div class="event-meta">
+          <span class="event-location">Benicàssim, Castellón</span>
+          <span class="event-date">16–19 de Julio · 4 días</span>
+        </div>
+        <div class="event-footer">
+          <div class="event-price">
+            <span class="event-price-from">Desde</span>
+            <span class="event-price-val">140€</span>
+          </div>
+          <button class="btn-ticket">Entradas</button>
+        </div>
+      </div>
+
+      <!-- ROTOTOM -->
+      <div class="event-card">
+        <div class="event-tags">
+          <span class="tag tag-genre">Reggae · Dub</span>
+          <span class="tag tag-date">13–20 Ago</span>
+        </div>
+        <div class="event-name">Rototom Sunsplash</div>
+        <div class="event-meta">
+          <span class="event-location">Benicàssim, Castellón</span>
+          <span class="event-date">13–20 de Agosto · 8 días</span>
+        </div>
+        <div class="event-footer">
+          <div class="event-price">
+            <span class="event-price-from">Desde</span>
+            <span class="event-price-val">99€</span>
+          </div>
+          <button class="btn-ticket">Entradas</button>
+        </div>
+      </div>
+
+      <!-- DGTL -->
+      <div class="event-card">
+        <div class="event-tags">
+          <span class="tag tag-sold">Agotado</span>
+        </div>
+        <div class="event-name">DGTL Barcelona</div>
+        <div class="event-meta">
+          <span class="event-location">Parc del Fòrum, Barcelona</span>
+          <span class="event-date">17–18 de Abril · 2 días</span>
+        </div>
+        <div class="event-footer">
+          <div class="event-price">
+            <span class="event-price-from">Desde</span>
+            <span class="event-price-val" style="color: var(--faint); text-decoration: line-through;">89€</span>
+          </div>
+          <button class="btn-ticket sold">Agotado</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONCIERTOS ─────────────────────────────────────── -->
+  <section id="conciertos">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Próximas actuaciones</p>
+        <h2 class="section-title">Conciertos <em>imprescindibles</em></h2>
+      </div>
+      <a href="#" class="see-all">Ver agenda completa</a>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active">Todos</button>
+      <button class="filter-btn">Pop</button>
+      <button class="filter-btn">Rock</button>
+      <button class="filter-btn">Electrónica</button>
+      <button class="filter-btn">Indie</button>
+      <button class="filter-btn">Hip-Hop</button>
+      <button class="filter-btn">Jazz</button>
+      <button class="filter-btn">Reggaetón</button>
+    </div>
+
+    <div class="concerts-grid">
+      <div class="concert-card">
+        <div class="concert-number">01</div>
+        <div class="concert-name">Rosalía<br>Tour 2026</div>
+        <div class="concert-artist">Palau Sant Jordi, Barcelona</div>
+        <div class="concert-info">
+          <span class="concert-venue">22 Mar · 21:00</span>
+          <span class="concert-price">65€</span>
+        </div>
+      </div>
+      <div class="concert-card">
+        <div class="concert-number">02</div>
+        <div class="concert-name">Bad Bunny<br>Nadie Sabe Lo Que Va a Pasar Mañana</div>
+        <div class="concert-artist">Est. Santiago Bernabéu, Madrid</div>
+        <div class="concert-info">
+          <span class="concert-venue">15 Abr · 21:00</span>
+          <span class="concert-price">85€</span>
+        </div>
+      </div>
+      <div class="concert-card">
+        <div class="concert-number">03</div>
+        <div class="concert-name">Vetusta Morla<br>Una Caja de Música</div>
+        <div class="concert-artist">WiZink Center, Madrid</div>
+        <div class="concert-info">
+          <span class="concert-venue">12 Jun · 20:30</span>
+          <span class="concert-price">45€</span>
+        </div>
+      </div>
+      <div class="concert-card">
+        <div class="concert-number">04</div>
+        <div class="concert-name">Morat<br>Gira Europeo</div>
+        <div class="concert-artist">Palau de la Música, Barcelona</div>
+        <div class="concert-info">
+          <span class="concert-venue">8 May · 21:30</span>
+          <span class="concert-price">40€</span>
+        </div>
+      </div>
+      <div class="concert-card">
+        <div class="concert-number">05</div>
+        <div class="concert-name">C. Tangana<br>El Madrileño</div>
+        <div class="concert-artist">Palau Sant Jordi, Barcelona</div>
+        <div class="concert-info">
+          <span class="concert-venue">27 May · 21:00</span>
+          <span class="concert-price">55€</span>
+        </div>
+      </div>
+      <div class="concert-card">
+        <div class="concert-number">06</div>
+        <div class="concert-name">Amaia<br>Gira Primavera</div>
+        <div class="concert-artist">Auditorio Nacional, Madrid</div>
+        <div class="concert-info">
+          <span class="concert-venue">3 Abr · 20:00</span>
+          <span class="concert-price">35€</span>
+        </div>
+      </div>
+      <div class="concert-card">
+        <div class="concert-number">07</div>
+        <div class="concert-name">Izal<br>Regreso Tour</div>
+        <div class="concert-artist">Palacio Vistalegre, Madrid</div>
+        <div class="concert-info">
+          <span class="concert-venue">19 Jun · 21:00</span>
+          <span class="concert-price">42€</span>
+        </div>
+      </div>
+      <div class="concert-card">
+        <div class="concert-number">08</div>
+        <div class="concert-name">Quevedo<br>Columbia Tour</div>
+        <div class="concert-artist">Expo Zaragoza</div>
+        <div class="concert-info">
+          <span class="concert-venue">7 Jun · 22:00</span>
+          <span class="concert-price">48€</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CÓMO FUNCIONA ──────────────────────────────────── -->
+  <section class="howto-bg" id="como-funciona">
+    <div class="section-header">
+      <div>
+        <p class="section-label">El proceso</p>
+        <h2 class="section-title">Cómo <em>funciona</em></h2>
+      </div>
+    </div>
+    <div class="howto-grid">
+      <div class="howto-step">
+        <span class="howto-num">01</span>
+        <div class="howto-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div class="howto-title">Encuentra tu evento</div>
+        <p class="howto-desc">Busca por artista, festival, ciudad o fecha. Filtra por género, precio o disponibilidad. Tenemos más de 847 eventos en toda España.</p>
+      </div>
+      <div class="howto-divider"></div>
+      <div class="howto-step">
+        <span class="howto-num">02</span>
+        <div class="howto-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="howto-title">Paga de forma segura</div>
+        <p class="howto-desc">Pago con tarjeta, Bizum o PayPal. Tu transacción está protegida con cifrado SSL. Sin costes ocultos ni sorpresas en el proceso.</p>
+      </div>
+      <div class="howto-divider"></div>
+      <div class="howto-step">
+        <span class="howto-num">03</span>
+        <div class="howto-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="howto-title">Recibe tu entrada</div>
+        <p class="howto-desc">Tu entrada llega al email en segundos. Código QR listo para escanear en la puerta. Sin impresión necesaria.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BAND ───────────────────────────────────────── -->
+  <div class="cta-band">
+    <p class="cta-band-label">No te quedes sin entradas</p>
+    <h2 class="cta-band-title">El verano te espera</h2>
+    <p class="cta-band-sub">Las mejores entradas se agotan rápido. Regístrate y recibe alertas antes de que se acaben.</p>
+    <a href="#" class="btn-dark">Explorar todos los eventos</a>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-logo">entra<span>fest</span></div>
+        <p class="footer-brand-desc">La plataforma de entradas para festivales y conciertos en España. Rápido, seguro y sin complicaciones.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">IG</a>
+          <a href="#" class="social-btn">TW</a>
+          <a href="#" class="social-btn">TK</a>
+          <a href="#" class="social-btn">YT</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Festivales</div>
+        <ul class="footer-links">
+          <li><a href="#">Primavera Sound</a></li>
+          <li><a href="#">Mad Cool</a></li>
+          <li><a href="#">Sónar</a></li>
+          <li><a href="#">FIB</a></li>
+          <li><a href="#">Rototom</a></li>
+          <li><a href="#">Arenal Sound</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Ayuda</div>
+        <ul class="footer-links">
+          <li><a href="#">Cómo comprar</a></li>
+          <li><a href="#">Reembolsos</a></li>
+          <li><a href="#">Entradas perdidas</a></li>
+          <li><a href="#">Contacto</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Empresa</div>
+        <ul class="footer-links">
+          <li><a href="#">Sobre Entrafest</a></li>
+          <li><a href="#">Para promotores</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Trabaja con nosotros</a></li>
+          <li><a href="#">Prensa</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Entrafest. Todos los derechos reservados.</p>
+      <div class="footer-legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Ticket CTAs
+    document.querySelectorAll('.btn-ticket:not(.sold), .btn-dark, .nav-cta').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        if (this.tagName === 'BUTTON') e.preventDefault();
+      });
+    });
+
+    // Staggered card entrance on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationDelay = `${i * 0.07}s`;
+          entry.target.style.animation = 'fadeSlideUp 0.6s cubic-bezier(0.22,1,0.36,1) both';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.event-card, .concert-card, .howto-step').forEach(el => {
+      el.style.opacity = '0';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
